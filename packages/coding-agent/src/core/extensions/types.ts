@@ -1652,6 +1652,8 @@ export type EntryRenderer<T = unknown> = (
 export interface RegisteredCommand {
 	name: string;
 	sourceInfo: SourceInfo;
+	/** Omit the `[scope:source]` prefix from this command's autocomplete description. */
+	hideSourceTag?: boolean;
 	description?: string;
 	getArgumentCompletions?: (argumentPrefix: string) => AutocompleteItem[] | null | Promise<AutocompleteItem[] | null>;
 	handler: (args: string, ctx: ExtensionCommandContext) => Promise<void>;
